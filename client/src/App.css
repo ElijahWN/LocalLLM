@@ -1,0 +1,318 @@
+html, body, #root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0; /* Important for preventing overflow on shrinking */
+}
+
+/* Header inside Main Content */
+.main-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.sidebar-toggle-btn:hover {
+  background: var(--glass);
+}
+
+.model-selector {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Responsive Main View Layout */
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+/* Modal Overlay Replica */
+.review-modal-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.review-modal-container {
+  background: #1A1A21; /* Slightly dark matching the screenshot */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.review-modal-header {
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  gap: 16px;
+  position: relative;
+}
+
+.review-header-icon {
+  background: #5E4BFF;
+  color: white;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review-header-text h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+}
+
+.review-header-text p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9CA3AF;
+}
+
+.review-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9CA3AF;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.review-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.review-modal-body {
+  padding: 0 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.review-section-card {
+  background: #25262E;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.review-card-icon {
+  color: #8B5CF6; /* Purple tint generic icon color */
+  margin-top: 2px;
+}
+
+.review-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.review-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #E5E7EB;
+}
+
+.review-value {
+  font-size: 0.85rem;
+  color: #9CA3AF;
+  word-break: break-word;
+}
+
+.review-value.desc {
+  line-height: 1.4;
+}
+
+.review-code-block {
+  background: #14151A;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.review-code-block pre {
+  margin: 0;
+  font-family: 'Consolas', monospace;
+  font-size: 0.8rem;
+  color: #E5E7EB;
+}
+
+.review-edit-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #E5E7EB;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.review-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.review-modal-footer {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1A1A21;
+}
+
+.review-btn-cancel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #E5E7EB;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.review-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.review-btn-save {
+  background: #5E4BFF;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.review-btn-save:hover {
+  opacity: 0.9;
+}
+.mobile-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: row;
+  }
+  
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 90;
+    backdrop-filter: blur(2px);
+  }
+
+  .review-modal-overlay {
+    padding: 16px;
+  }
+
+  .review-section-card {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .review-edit-btn {
+    align-self: flex-end;
+  }
+
+  .review-modal-footer {
+    padding: 16px;
+  }
+}
