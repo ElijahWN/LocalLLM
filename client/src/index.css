@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Default Light Mode Theme */
+  --bg-main: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-panel: #F9FAFB;
+  --glass: #F3F4F6;
+  --glass-hover: #E5E7EB;
+  --border: #E5E7EB;
+  
+  --text-main: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  
+  --accent-base: #EDE9FF;
+  --accent-primary: #6366F1;
+  --accent-hover: #4F46E5;
+  --accent-text: #4F46E5;
+  
+  --user-bubble: #F8FAFC;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --panel-radius: 12px;
+}
+
+[data-theme="dark"] {
+  --bg-main: #14151A;
+  --bg-sidebar: #14151A;
+  --bg-panel: #1E1F25;
+  --glass: #25262E;
+  --glass-hover: #2D2F38;
+  --border: #2A2C35;
+  
+  --text-main: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  
+  --accent-base: #534599; /* Deep purple button generic */
+  --accent-primary: #5E4BFF;
+  --accent-hover: #4C3BE6;
+  --accent-text: #A78BFA;
+  
+  --user-bubble: #1E1F2A;
+  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
